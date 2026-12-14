@@ -1,1 +1,38 @@
-
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DEVU TECH WORLD - technology, downloads and creative tools">
+<title>DEVU TECH WORLD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081426;color:#f4f7fb;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:18px 6%;background:#0d1c31;border-bottom:1px solid #29405e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{font-size:21px;font-weight:bold}.brand span,h1 span{color:#54c8ff}nav a{color:#c2d2e5;text-decoration:none;margin:0 8px}
+.hero{text-align:center;padding:65px 6% 45px}.tag{color:#65e6d0;border:1px solid #286b70;border-radius:30px;padding:5px 13px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.15;margin:20px 0 10px}.hero p{max-width:650px;margin:auto;color:#b5c4d8}
+.search{display:flex;max-width:550px;margin:24px auto;gap:8px}.search input{flex:1;min-width:0;padding:14px;border-radius:10px;border:1px solid #405575;background:#13243b;color:white}.search button{padding:14px 20px;border:0;border-radius:10px;background:#54c8ff;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:15px 6% 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card,.notice{background:#12243b;border:1px solid #2c4564;border-radius:16px;padding:20px}.card h3{margin:8px 0}.card p,.muted{color:#b5c4d8}.card a{color:#65e6d0;text-decoration:none}
+h2{margin:30px 0 5px}.notice{margin-top:18px;color:#c4d1e1}footer{text-align:center;padding:25px;color:#b5c4d8;border-top:1px solid #29405e}
+@media(max-width:560px){header{display:block}nav{margin-top:12px}.search{flex-direction:column}}
+</style></head><body>
+<header><div class="brand">DEVU <span>TECH WORLD</span></div><nav><a href="#home">Home</a><a href="#downloads">Downloads</a><a href="#create">Create</a><a href="#about">About</a></nav></header>
+<section class="hero" id="home"><span class="tag">YOUR DIGITAL WORLD</span><h1>Explore. Learn. <span>Create.</span></h1>
+<p>टेक्नोलॉजी, उपयोगी डिजिटल संसाधन और क्रिएटिव आइडिया — सब एक ही जगह।</p>
+<div class="search"><input id="q" placeholder="कुछ खोजें..." aria-label="खोजें"><button onclick="findCards()">Search</button></div></section>
+<main><h2 id="downloads">Explore Categories</h2><p class="muted">अपनी पसंद की कैटेगरी चुनें।</p>
+<div class="grid" id="cards">
+<article class="card" data-key="apps software"><div>📱</div><h3>Apps & Software</h3><p>ऐप्स और सॉफ्टवेयर की जानकारी।</p><a href="#notice">Explore →</a></article>
+<article class="card" data-key="games gaming"><div>🎮</div><h3>Games</h3><p>गेमिंग से जुड़ी जानकारी।</p><a href="#notice">Explore →</a></article>
+<article class="card" data-key="photo image editor"><div>🖼️</div><h3>Photo Tools</h3><p>फोटो एडिटिंग संसाधन।</p><a href="#create">Explore →</a></article>
+<article class="card" data-key="video editing"><div>🎬</div><h3>Video Tools</h3><p>वीडियो बनाने और एडिट करने के संसाधन।</p><a href="#create">Explore →</a></article>
+<article class="card" data-key="ai tools"><div>🤖</div><h3>AI Tools</h3><p>AI टूल्स और क्रिएटिव आइडिया।</p><a href="#create">Explore →</a></article>
+<article class="card" data-key="technology tips tutorial"><div>💡</div><h3>Tech Tips</h3><p>टेक टिप्स और ट्यूटोरियल।</p><a href="#about">Explore →</a></article>
+</div>
+<h2 id="create">Creative Studio</h2><div class="notice" id="notice"><b>जल्द आ रहा है!</b><br>यहाँ आगे चलकर फोटो, वीडियो, टेक्स्ट और अन्य क्रिएटिव टूल्स जोड़े जाएँगे। अभी वास्तविक डाउनलोड या ऑनलाइन क्रिएटर सक्रिय नहीं हैं।</div>
+<h2 id="about">About DEVU TECH WORLD</h2><div class="notice">यह वेबसाइट टेक्नोलॉजी, डिजिटल संसाधनों और क्रिएटिव प्रोजेक्ट्स के लिए बनाई जा रही है।</div></main>
+<footer>© <span id="year"></span> DEVU TECH WORLD</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function findCards(){let q=document.getElementById('q').value.toLowerCase().trim();document.querySelectorAll('.card').forEach(c=>c.style.display=(!q||c.dataset.key.includes(q)||c.innerText.toLowerCase().includes(q))?'block':'none')}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')findCards()});
+</script></body></html>
